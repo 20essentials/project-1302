@@ -1,0 +1,53 @@
+<aside class='am-cursor'>
+  {
+    '鑑於對人權的無視和侮蔑'.split('').map((char, index) => (
+      <span
+        class='char'
+        style={`--hue-rotate: ${index * 10}deg; --left: ${index * 3}vmax`}
+      >
+        {char}
+      </span>
+    ))
+  }
+</aside>
+
+<script>
+  import gsap from 'gsap';
+
+  function handleMove(e: TouchEvent | MouseEvent) {
+    const { clientX, clientY } = e instanceof TouchEvent ? e.touches[0] : e;
+    gsap.to('.char', {
+      x: clientX,
+      y: clientY,
+      stagger: 0.05
+    });
+  }
+
+  document.addEventListener('mousemove', handleMove);
+</script>
+
+<style>
+  .am-cursor {
+    position: absolute;
+    top: 0;
+    left: 1.5vmax;
+    pointer-events: none;
+
+    .char {
+      position: absolute;
+      font-size: 1.2vmax;
+      left: var(--left);
+      filter: hue-rotate(var(--hue-rotate));
+      top: 0;
+      transform: translate(-50%, -50%x);
+      text-shadow:
+        0 0 0.5vmax chartreuse,
+        0 0 1vmax chartreuse,
+        0 0 2vmax chartreuse,
+        0 0 4vmax chartreuse;
+      font-size: 2.4vmax;
+      color: transparent;
+      -webkit-text-stroke: 0.1vmax black;
+    }
+  }
+</style>
